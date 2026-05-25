@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Verify Projects</h1>
+<p>Review pending projects and verify them to issue carbon credits and record on the blockchain.</p>
+
+<div class="card">
+    {% if projects %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Ecosystem</th>
+                <th>Area (Ha)</th>
+                <th>Calculated Carbon (Tons)</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for project in projects %}
+            <tr>
+                <td>{{ project.id }}</td>
+                <td>{{ project.name }}</td>
+                <td>{{ project.ecosystem_type }}</td>
+                <td>{{ project.area }}</td>
+                <td><strong>{{ project.carbon_captured }}</strong></td>
+                <td>
+                    <form action="{{ url_for('verify_action', project_id=project.id) }}" method="POST">
+                        <button type="submit" class="btn btn-verify">Verify & Mint</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No pending projects to verify.</p>
+    {% endif %}
+</div>
+{% endblock %}

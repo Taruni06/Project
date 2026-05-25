@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm border">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold">Blue Carbon Registry</h1>
+        <p class="col-md-8 fs-4">A decentralized platform for verifying and tracking wetland conservation projects.</p>
+        {% if not session.get('user_id') %}
+        <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}" role="button">Join the Registry</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row text-center mb-5">
+    <div class="col-md-4">
+        <div class="card shadow h-100 py-4 border-primary border-2">
+            <h3 class="display-4 text-primary fw-bold">{{ total_projects }}</h3>
+            <p class="text-muted">Total Projects</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow h-100 py-4 border-success border-2">
+            <h3 class="display-4 text-success fw-bold">{{ verified_projects }}</h3>
+            <p class="text-muted">Verified Projects</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow h-100 py-4 border-info border-2">
+            <h3 class="display-4 text-info fw-bold">{{ "%.0f"|format(total_credits) }}</h3>
+            <p class="text-muted">Carbon Credits Issued (Tons)</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Recent Blockchain Activity</h5>
+                <a href="{{ url_for('ledger') }}" class="btn btn-sm btn-outline-light">View Full Ledger</a>
+            </div>
+            <div class="card-body">
+                {% if recent_blocks %}
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Block #</th>
+                                <th>Hash</th>
+                                <th>Verified By</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for block in recent_blocks %}
+                            <tr>
+                                <td>{{ block.id }}</td>
+                                <td><code class="text-primary">{{ block.current_hash[:15] }}...</code></td>
+                                <td>{{ block.verifier.name if block.verifier else 'System' }}</td>
+                                <td>{{ block.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center my-3">No verified blocks yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

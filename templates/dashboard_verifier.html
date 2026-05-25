@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2>Verifier Dashboard</h2>
+        <p class="lead">Review pending project submissions.</p>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-warning text-dark">
+        <h5 class="mb-0">Pending Verification</h5>
+    </div>
+    <div class="card-body">
+        {% if projects %}
+        <div class="row">
+            {% for project in projects %}
+            <div class="col-md-6 mb-3">
+                <div class="card h-100 border-warning">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ project.name }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ project.ecosystem_type }} in {{ project.location }}
+                        </h6>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item"><strong>Owner:</strong> {{ project.owner.name }}</li>
+                            <li class="list-group-item"><strong>Area:</strong> {{ project.area }} ha</li>
+                            <li class="list-group-item"><strong>Calculated Carbon:</strong> {{
+                                "%.2f"|format(project.carbon_captured) }} tons</li>
+                            <li class="list-group-item"><strong>Submitted:</strong> {{
+                                project.timestamp.strftime('%Y-%m-%d %H:%M') }}</li>
+                        </ul>
+                        <div class="d-flex justify-content-between">
+                            <form action="{{ url_for('approve_project', project_id=project.id) }}" method="POST">
+                                <button type="submit" class="btn btn-success">Verify & Approve</button>
+                            </form>
+                            <button class="btn btn-danger" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#rejectCollapse{{ project.id }}" aria-expanded="false">
+                                Reject
+                            </button>
+                        </div>
+                        <div class="collapse mt-2" id="rejectCollapse{{ project.id }}">
+                            <div class="card card-body">
+                                <form action="{{ url_for('reject_project', project_id=project.id) }}" method="POST">
+                                    <div class="mb-2">
+                                        <input type="text" name="reason" class="form-control form-control-sm"
+                                            placeholder="Reason for rejection" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-sm btn-danger w-100">Confirm Rejection</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-success text-center">
+            No pending projects to verify! Good job.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

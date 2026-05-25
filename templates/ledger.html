@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12 text-center">
+        <h2 class="display-6"><span class="text-primary">Immutable</span> Blockchain Ledger</h2>
+        <p class="text-muted">Publicly verifiable record of all certified Blue Carbon projects.</p>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        {% if blocks %}
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">Block ID</th>
+                        <th scope="col">Project Info</th>
+                        <th scope="col">Verification Hash (Current)</th>
+                        <th scope="col">Previous Hash</th>
+                        <th scope="col">Verified By</th>
+                        <th scope="col">Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for block in blocks %}
+                    <tr>
+                        <td><span class="badge bg-secondary">#{{ block.id }}</span></td>
+                        <td>
+                            <small><strong>ID:</strong> {{ block.project.id }}<br>
+                                <strong>Type:</strong> {{ block.project.ecosystem_type }}</small>
+                        </td>
+                        <td class="text-break" style="min-width: 150px;">
+                            <code class="text-success">{{ block.current_hash }}</code>
+                        </td>
+                        <td class="text-break" style="min-width: 150px;">
+                            <code class="text-muted">{{ block.previous_hash }}</code>
+                        </td>
+                        <td>
+                            <span class="badge bg-info text-dark">{{ block.verifier.name if block.verifier else 'System'
+                                }}</span>
+                        </td>
+                        <td>{{ block.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-warning text-center">
+            The blockchain is currently empty. Verify a project to create the Genesis Block!
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2>Welcome, {{ session['name'] }}!</h2>
+        <p class="lead">Manage your Blue Carbon Projects and Credits.</p>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{{ url_for('add_project') }}" class="btn btn-primary mb-2">+ Submit New Project</a>
+        <div class="card bg-light">
+            <div class="card-body py-2">
+                <h5 class="card-title mb-0">Credits Earned</h5>
+                <p class="display-6 text-success fw-bold mb-0">{{ "%.2f"|format(credits_earned) }} tCO₂</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">My Projects</h5>
+    </div>
+    <div class="card-body">
+        {% if projects %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Area (ha)</th>
+                        <th>Est. Carbon</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for project in projects %}
+                    <tr>
+                        <td>{{ project.name }}</td>
+                        <td><span class="badge bg-secondary">{{ project.ecosystem_type }}</span></td>
+                        <td>{{ project.location }}</td>
+                        <td>{{ project.area }}</td>
+                        <td>{{ "%.2f"|format(project.carbon_captured) }}</td>
+                        <td>
+                            {% if project.status == 'VERIFIED' %}
+                            <span class="badge bg-success">VERIFIED</span>
+                            {% elif project.status == 'REJECTED' %}
+                            <span class="badge bg-danger" title="{{ project.rejection_reason }}">REJECTED</span>
+                            <br><small class="text-danger">{{ project.rejection_reason }}</small>
+                            {% else %}
+                            <span class="badge bg-warning text-dark">PENDING</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ project.timestamp.strftime('%Y-%m-%d') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted text-center py-4">No projects submitted yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

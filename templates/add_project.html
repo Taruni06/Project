@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Submit New Project</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add_project') }}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Project Name</label>
+                        <input type="text" class="form-control" id="name" name="name"
+                            placeholder="e.g., Coastal Mangrove Restoration Zone A" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="ecosystem_type" class="form-label">Ecosystem Type</label>
+                            <select class="form-select" id="ecosystem_type" name="ecosystem_type" required>
+                                <option value="Mangrove">Mangrove (High Absorption)</option>
+                                <option value="Seagrass">Seagrass (Medium Absorption)</option>
+                            </select>
+                            <div class="form-text">Mangroves seqester approx 6 tons/ha, Seagrass 3 tons/ha.</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="area" class="form-label">Area (Hectares)</label>
+                            <input type="number" step="0.01" class="form-control" id="area" name="area"
+                                placeholder="e.g., 50.5" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location / Coordinates</label>
+                        <input type="text" class="form-control" id="location" name="location"
+                            placeholder="e.g., 12.34N, 56.78E" required>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">Submit for Verification</button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
